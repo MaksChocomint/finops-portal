@@ -1,48 +1,45 @@
-# FinOps Portal
+﻿# FinOps Portal
 
-Fullstack portfolio app (`React + Go + PostgreSQL`) with fictional product domain and production-like architecture.
+Полноценное fullstack-приложение (`React + Go + PostgreSQL`) для портфолио с вымышленной продуктовой доменной моделью и приближенной к production архитектурой.
 
-## Features
+## Возможности
+- JWT-аутентификация и роли (`admin`, `manager`, `analyst`, `developer`)
+- Дашборд финансовых и операционных метрик
+- План/факт, каталог метрик и редактирование
+- Импорт метрик из JSON с логом импортов
+- Центр алертов и отметка прочтения
+- Регламентные задачи со сменой статусов
+- Доска тикетов + комментарии
+- Экспорт отчета в CSV
+- Предзаполненные демо-данные в БД
 
-- JWT auth + roles (`admin`, `manager`, `analyst`, `developer`)
-- Financial metrics dashboard (plan/fact, catalog, imports)
-- Process tasks tracking with status updates
-- Business tickets board + comments
-- Alerts center and CSV export
-- Seeded demo data and users
+## Технологический стек
+- Frontend: React 18, Vite, TypeScript, Zustand
+- Backend: Go 1.23, Gin, pgx, JWT
+- База данных: PostgreSQL 16
+- Инфраструктура: Docker Compose
 
-## Tech stack
-
-- Frontend: React 18 + Vite + TypeScript + Zustand + Recharts
-- Backend: Go 1.23 + Gin + pgx + JWT
-- Data: PostgreSQL 16
-- Infra: Docker Compose (+ Redis and MinIO included)
-
-## Quick start (Docker)
-
-1. Copy env file:
+## Быстрый запуск (Docker)
+1. Скопировать env:
    ```bash
    cp .env.example .env
    ```
-2. Build and run:
+2. Запустить сервисы:
    ```bash
    docker compose up --build
    ```
-3. Open UI:
+3. Открыть приложение:
    - `http://localhost:4173`
-4. API health:
+4. Проверить API:
    - `http://localhost:8080/health`
 
-## Demo credentials
-
+## Демо-доступ
 - `admin@finops.local / admin123`
 - `manager@finops.local / manager123`
 - `analyst@finops.local / analyst123`
 
-## Local development (without Docker)
-
+## Локальная разработка
 ### Backend
-
 ```bash
 cd api
 go mod tidy
@@ -50,15 +47,13 @@ go run ./cmd/server
 ```
 
 ### Frontend
-
 ```bash
 cd web
 npm install
 npm run dev
 ```
 
-## API endpoints
-
+## Основные API-эндпоинты
 - `POST /auth/login`
 - `GET /dashboard/my-day`
 - `GET /metrics`
@@ -78,6 +73,5 @@ npm run dev
 - `POST /tickets/:id/comments`
 - `GET /reports/metrics.csv`
 
-## Notes
-
-- DB schema and seed are auto-bootstrapped on API startup.
+## Примечание
+- Схема БД и сидирование выполняются автоматически при запуске API.

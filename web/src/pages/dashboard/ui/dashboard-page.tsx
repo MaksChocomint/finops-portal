@@ -17,8 +17,8 @@ import {
   Ticket,
   Upload,
 } from "lucide-react";
-import { api, API_BASE } from "../api/client";
-import { useAuthStore } from "../store/auth";
+import { api, API_BASE } from "../../../shared/api/client";
+import { useAuthStore } from "../../../entities/session/model/auth-store";
 
 type Lang = "ru" | "en" | "zh";
 type Theme = "light" | "dark";
@@ -216,7 +216,7 @@ function langLabel(lang: Lang) {
   return "\u4E2D\u6587";
 }
 
-export function App() {
+export function DashboardPage() {
   const { token, user, setAuth, logout } = useAuthStore();
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("lang") as Lang) || "ru");
   const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem("theme") as Theme) || "light");
@@ -810,3 +810,4 @@ export function App() {
     </div>
   );
 }
+
