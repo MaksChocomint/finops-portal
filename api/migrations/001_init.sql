@@ -1,0 +1,2 @@
+-- Initial schema is bootstrapped automatically from api/internal/db/db.go.
+-- File kept for portfolio visibility and future migration tooling.

@@ -1,0 +1,384 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --panel-soft: #f8faff;
+  --text: #0f172a;
+  --muted: #5b6b86;
+  --line: #d9e2ef;
+  --line-strong: #c5d3e8;
+  --accent: #1e63e9;
+  --accent-strong: #0f4cca;
+  --accent-ink: #ffffff;
+  --success: #0f9f6e;
+  --danger-bg: #feecec;
+  --danger-line: #f8c6c8;
+  --danger-ink: #a9252d;
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1220;
+  --panel: #131d30;
+  --panel-soft: #101a2c;
+  --text: #e7eefb;
+  --muted: #94a7c4;
+  --line: #25334d;
+  --line-strong: #304260;
+  --accent: #4c8dff;
+  --accent-strong: #6aa1ff;
+  --accent-ink: #08172f;
+  --success: #4ad29d;
+  --danger-bg: #3b1d27;
+  --danger-line: #6b3341;
+  --danger-ink: #ffbfc7;
+  --shadow: 0 10px 28px rgba(2, 8, 20, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.app {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.toolbar-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-soft);
+  padding: 4px;
+}
+
+.control-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+
+.pill-btn,
+.icon-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  padding: 0 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.pill-btn.active,
+.icon-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kpi-card {
+  display: grid;
+  gap: 6px;
+}
+
+.kpi-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.kpi-grid strong {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.grid.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stack {
+  display: grid;
+  gap: 8px;
+}
+
+.section-head,
+.sub-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sub-head {
+  margin: 12px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: transparent;
+  color: var(--text);
+}
+
+input,
+textarea,
+select {
+  background: var(--panel-soft);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.secondary-btn {
+  background: var(--panel-soft);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.secondary-btn:hover {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--panel-soft) 82%, var(--accent) 18%);
+}
+
+button.mini {
+  font-size: 12px;
+  padding: 6px 8px;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 8px;
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.positive {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.negative {
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-line);
+  color: var(--danger-ink);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.alert-item,
+.comment-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--panel-soft);
+}
+
+.alert-item.read {
+  opacity: 0.65;
+}
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.kanban-col {
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+  min-height: 120px;
+  background: var(--panel-soft);
+}
+
+.kanban-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ticket-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  background: var(--panel);
+}
+
+.ticket-card.active {
+  border-color: var(--accent);
+}
+
+.link-btn {
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 700;
+  justify-content: flex-start;
+}
+
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.login-panel {
+  width: min(460px, 100%);
+  display: grid;
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid.two {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
