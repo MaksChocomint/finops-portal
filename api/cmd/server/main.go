@@ -8,9 +8,18 @@ import (
 	"syscall"
 	"time"
 
+	"finops-portal/api/internal/application/alerts"
+	"finops-portal/api/internal/application/auth"
+	"finops-portal/api/internal/application/dashboard"
+	"finops-portal/api/internal/application/metrics"
+	"finops-portal/api/internal/application/reports"
+	"finops-portal/api/internal/application/tasks"
+	"finops-portal/api/internal/application/tickets"
 	"finops-portal/api/internal/config"
 	"finops-portal/api/internal/db"
-	httpserver "finops-portal/api/internal/http"
+	"finops-portal/api/internal/infrastructure/postgres"
+	"finops-portal/api/internal/infrastructure/security"
+	httpapi "finops-portal/api/internal/interfaces/http"
 )
 
 func main() {
@@ -29,10 +38,23 @@ func main() {
 		log.Fatalf("db bootstrap error: %v", err)
 	}
 
-	r := httpserver.NewRouter(cfg, pool)
+	repo := postgres.NewRepository(pool)
+	jwtManager := security.NewJWTManager(cfg.JWTSecret, 24*time.Hour)
+
+	router := httpapi.NewRouter(httpapi.Dependencies{
+		Auth:      auth.NewService(repo, jwtManager),
+		Dashboard: dashboard.NewService(repo),
+		Metrics:   metrics.NewService(repo),
+		Alerts:    alerts.NewService(repo),
+		Tasks:     tasks.NewService(repo),
+		Tickets:   tickets.NewService(repo),
+		Reports:   reports.NewService(repo),
+		Tokens:    jwtManager,
+	})
+
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           r,
+		Handler:           router,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 

@@ -19,6 +19,22 @@
 - База данных: PostgreSQL 16
 - Инфраструктура: Docker Compose
 
+## Архитектура проекта
+### Frontend (FSD)
+- `src/app` — инициализация приложения и провайдеры
+- `src/pages` — страницы-оркестраторы (композиция виджетов)
+- `src/widgets` — крупные UI-блоки страницы
+- `src/entities` — доменные сущности и их модели
+- `src/shared` — переиспользуемая инфраструктура (`api`, `i18n`, `lib`, `config`)
+
+### Backend (слоистая архитектура)
+- `cmd/server` — точка входа и wiring зависимостей
+- `internal/domain` — доменные модели и ошибки
+- `internal/application` — use-case сервисы (бизнес-правила)
+- `internal/infrastructure` — адаптеры инфраструктуры (PostgreSQL, JWT)
+- `internal/interfaces/http` — delivery-слой (роутинг, middleware, handlers)
+- `internal/db` — bootstrap/migrations/seed базы данных
+
 ## Быстрый запуск (Docker)
 1. Скопировать env:
    ```bash
